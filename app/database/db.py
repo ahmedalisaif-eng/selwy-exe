@@ -50,6 +50,8 @@ def backup(conn: sqlite3.Connection, folder: Path) -> Path:
     target = folder / f"db-{_stamp()}.sqlite"
     with closing(sqlite3.connect(target)) as dest:
         conn.backup(dest)
+    if not healthy(target):
+        raise sqlite3.DatabaseError("backup failed verification")
     for old in sorted(folder.glob("db-*.sqlite"))[:-3]:
         old.unlink()
     return target

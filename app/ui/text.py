@@ -1,0 +1,27 @@
+NAV = ["dashboard", "quick", "deep", "usb", "threats", "quarantine", "database",
+       "reports", "inspector", "settings", "about"]
+
+TEXT: dict[str, tuple[str, str]] = {
+    "dashboard": ("Dashboard", "لوحة التحكم"),
+    "quick": ("Quick Scan", "الفحص السريع"),
+    "deep": ("Deep Scan", "الفحص العميق"),
+    "usb": ("USB Protection", "حماية USB"),
+    "threats": ("Threat Center", "مركز التهديدات"),
+    "quarantine": ("Quarantine", "الحجر الصحي"),
+    "database": ("Threat Database", "قاعدة التهديدات"),
+    "reports": ("Reports", "التقارير"),
+    "inspector": ("Windows Inspector", "فاحص Windows"),
+    "settings": ("Settings", "الإعدادات"),
+    "about": ("About", "حول البرنامج"),
+    "never": ("No scan has run yet", "لم يُجرَ أي فحص بعد"),
+    "last": ("Last completed scan: {}", "آخر فحص مكتمل: {}"),
+    "tagline": ("Smart Protection. Complete Confidence.", "حماية ذكية. ثقة كاملة."),
+    "start": ("Start Quick Scan", "بدء الفحص السريع"),
+    "soon": ("Not available in this version", "غير متاح في هذا الإصدار"),
+    "open": ("Open detections", "اكتشافات مفتوحة"),
+    "held": ("In quarantine", "في الحجر"),
+    "files": ("Files inspected today", "ملفات فُحصت اليوم"),
+    "devices": ("USB devices seen", "أجهزة USB المسجلة"),
+    "loading": ("Loading…", "جارٍ التحميل…"),
+    "error": ("Could not load data", "تعذّر تحميل البيانات"),
+}

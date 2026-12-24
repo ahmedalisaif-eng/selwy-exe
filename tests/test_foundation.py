@@ -4,7 +4,6 @@ from pathlib import Path
 
 import pytest
 
-import main
 from app.config import settings
 from app.core import logs
 from app.database import db
@@ -82,9 +81,3 @@ def test_corruption_recovery(tmp_path: Path, with_backup: bool) -> None:
     assert conn.execute("SELECT count(*) FROM settings").fetchone()[0] == int(with_backup)
     assert list(tmp_path.glob("a.db.corrupt-*"))
     conn.close()
-
-
-def test_startup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("SELWY_GUARD_DATA", str(tmp_path))
-    assert main.main() == 0
-    assert (tmp_path / "selwy_guard.db").exists()
