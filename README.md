@@ -1,0 +1,2 @@
+# selwy-exe
+windows app
