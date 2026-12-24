@@ -1,0 +1,16 @@
+{"version": 1,
+ "thresholds": {"suspicious": 40, "likely_malicious": 70},
+ "behaviour_groups": ["command", "content", "autorun", "persistence"],
+ "signals": {
+  "LNK_SCRIPT_HOST": {"group": "target", "weight": 25},
+  "LNK_HIDDEN_OR_DOWNLOAD_ARGS": {"group": "command", "weight": 30},
+  "LNK_RUNS_FILE_ON_SAME_USB": {"group": "command", "weight": 30},
+  "LNK_MIMICS_HIDDEN_SIBLING": {"group": "layout", "weight": 30},
+  "LNK_ICON_MASQUERADE": {"group": "appearance", "weight": 15},
+  "AUTORUN_EXEC_ENTRY": {"group": "autorun", "weight": 30},
+  "SCRIPT_SELF_COPY": {"group": "content", "weight": 35},
+  "SCRIPT_OBFUSCATED": {"group": "content", "weight": 20},
+  "YARA_MATCH": {"group": "content", "weight": 35},
+  "HIDDEN_SYSTEM_SCRIPT": {"group": "attributes", "weight": 15},
+  "STARTUP_REFERENCE": {"group": "persistence", "weight": 25}
+ }}

@@ -1,0 +1,14 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["app", "main.py", "tests"]
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]

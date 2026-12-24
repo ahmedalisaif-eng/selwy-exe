@@ -1,0 +1,2 @@
+scoring OK: 11 signals, 4 same-group pairs
+schema OK: 14 tables
