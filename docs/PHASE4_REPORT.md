@@ -38,3 +38,11 @@ Analyzes .lnk, autorun.inf and scripts; detects the EICAR test file. No signatur
 no file is changed. Linked and cloud-only items are skipped and counted. Shortcuts whose target exists only
 in the ID list are not resolved, so some script-host shortcuts can be missed. YARA and startup references are not
 implemented. Scan screens are not yet matched to the Stitch layouts. Tests: 14 passed on Linux; Windows unverified.
+
+## Batch 4
+USB: removable drives polled every 2 s (not WM_DEVICECHANGE; external disks reported as fixed are missed),
+one automatic quick scan per insertion, no automatic deep escalation, no Safe Eject.
+Screens: USB, Threat Center (list only), Threat Database (empty, no updates), Reports (HTML/PDF),
+Windows Inspector (Run keys and Startup folders), Settings (USB toggle), About.
+Missing: quarantine and restore, hidden-file recovery, signed updates, Windows installer.
+These screens are not matched to the Stitch layouts. Tests: Linux only.

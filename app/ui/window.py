@@ -26,6 +26,7 @@ from PySide6.QtWidgets import (
 
 from app.config import settings
 from app.database.writer import Writer
+from app.ui import pages
 from app.ui.scan_page import ScanPage
 from app.ui.text import NAV, TEXT
 
@@ -162,6 +163,7 @@ class Window(QMainWindow):
             self.pages.removeWidget(old)
             self.pages.insertWidget(index, page)
             old.hide()
+        self._add_pages()
         self.nav.currentRowChanged.connect(self.set_heading)
         self.scan.clicked.connect(lambda: self.open_scan(0))
         self.deep.clicked.connect(lambda: self.open_scan(1))
@@ -169,6 +171,100 @@ class Window(QMainWindow):
         self.nav.setCurrentRow(0)
         self.retranslate()
         self.refresh()
+
+    def _query(self, sql: str) -> list[list[str]]:
+        rows = self.writer.submit(lambda c: c.execute(sql).fetchall()).result(10)
+        return [["" if v is None else self._word(str(v)) for v in row] for row in rows]
+
+    def _word(self, value: str) -> str:
+        return self.tr_(value) if value in TEXT else value
+
+    def _add_pages(self) -> None:
+        def table(index: int, *args: object) -> pages.TablePage:
+            title, note, columns, load = args
+            assert isinstance(title, str) and isinstance(note, str)  # noqa: S101
+            assert isinstance(columns, tuple) and callable(load)  # noqa: S101
+            page = pages.TablePage(self.tr_, title, note, columns, load)
+            old = self.pages.widget(index)
+            assert old is not None  # noqa: S101
+            self.pages.removeWidget(old)
+            old.hide()
+            self.pages.insertWidget(index, page)
+            self.tables.append(page)
+            return page
+
+        self.tables: list[pages.TablePage] = []
+        self.known: set[str] = set()
+        self.waiting: list[str] = []
+        table(3, "usb", "usb_note", ("file", "size"), self._drives)
+        table(4, "threats", "readonly", ("file", "verdict", "date"), lambda: self._query(
+            "SELECT path,verdict,detected_at FROM detections ORDER BY id DESC LIMIT 200"))
+        table(6, "database", "no_sigs", ("version", "date"), lambda: self._query(
+            "SELECT version,applied_at FROM signature_updates ORDER BY sequence DESC"))
+        history = ("SELECT started_at,kind,status,files_seen,files_skipped,"
+                   "(SELECT count(*) FROM detections d WHERE d.scan_id=s.id) "
+                   "FROM scans s ORDER BY id DESC LIMIT 100")
+        report = table(7, "reports", "report_note",
+                       ("date", "type", "status", "files_n", "skipped", "flagged"),
+                       lambda: self._query(history))
+
+        def export() -> None:
+            if path := pages.ask_report_path(self):
+                try:
+                    pages.export_report(self._query(history), path)
+                except OSError:
+                    report.note.setText(self.tr_("error"))
+
+        report.add_button("export", export)
+        inspector = table(8, "inspector", "inspect_note", ("location", "name", "command"),
+                          pages.startup_entries)
+        inspector.add_button("rescan", inspector.refresh)
+        settings_page = table(9, "settings", "settings_note", ("name", "value"), lambda: [
+            [self.tr_("auto_scan"), self.tr_("on" if self.config.usb_action != "off" else "off_")],
+        ])
+        settings_page.add_button("toggle_usb", self.toggle_usb)
+        table(10, "about", "about_text", ("name", "value"), lambda: [
+            ["SELWY GUARD", "0.1"],
+            [self.tr_("developer"), "Ahmed Ali Al-Selwy"],
+            ["Copyright", "© 2026 Ahmed Ali Al-Selwy"],
+        ])
+        timer = QTimer(self)
+        timer.timeout.connect(self.watch_usb)
+        timer.start(2000)
+
+    def _drives(self) -> list[list[str]]:
+        found = ((m, pages.device_info(m)) for m in pages.removable())
+        return [[m, f"{info[1] / 1e9:.1f} GB"] for m, info in found if info]
+
+    def toggle_usb(self) -> None:
+        self.config.usb_action = "off" if self.config.usb_action != "off" else "quick_scan"
+        settings.save(self.config, self.config_path)
+        self.retranslate()
+
+    def watch_usb(self) -> None:
+        """Poll removable drives; record new ones and queue one read-only quick scan each."""
+        present = {m for m in pages.removable() if pages.device_info(m)}
+        for mount in present - self.known:
+            info = pages.device_info(mount)
+            if not info:
+                continue
+            serial, size = info
+            self.writer.submit(lambda c, a=serial, b=size: c.execute(  # type: ignore[misc]
+                "INSERT INTO devices(volume_serial,size_bytes,first_seen,last_seen) "
+                "VALUES(?,?,datetime('now'),datetime('now')) "
+                "ON CONFLICT(volume_serial,size_bytes) DO UPDATE SET last_seen=datetime('now')",
+                (a, b)))
+            self.waiting.append(mount)
+        if present != self.known:
+            self.known = present
+            self.refresh()
+        self.waiting = [m for m in self.waiting if m in present]
+        quick = self.scans[0]
+        running = quick.scan is not None and quick.scan.thread.is_alive()
+        if self.waiting and not running:
+            mount = self.waiting.pop(0)
+            if self.config.usb_action != "off":
+                quick.begin([Path(mount)])
 
     def set_heading(self, row: int) -> None:
         self.labels["head"].setText(self.tr_(NAV[row] if row > 0 else "head"))
@@ -178,6 +274,8 @@ class Window(QMainWindow):
         self.scans[index].begin()
 
     def closeEvent(self, event: QCloseEvent) -> None:  # noqa: N802
+        for timer in self.findChildren(QTimer):
+            timer.stop()
         for page in self.scans:
             page.cancel()
             if page.scan:
@@ -311,7 +409,9 @@ class Window(QMainWindow):
                 label.setText(self.tr_(key))
         data = self.data or {}
         self.labels["modules_v"].setText("—")
-        self.labels["modules_n"].setText(self.tr_("off"))
+        if self.config.usb_action == "off":
+            self.labels["off"].setText(self.tr_("off_"))
+        self.labels["modules_n"].setText(self.labels["off"].text())
         self.labels["usb_card_v"].setText(data.get("devices", "—"))
         self.labels["threats30_v"].setText(data.get("threats30", "—"))
         self.labels["threats30_n"].setText(self.tr_("held_n").format(data.get("held", "—")))
@@ -332,6 +432,8 @@ class Window(QMainWindow):
             button.setToolTip(self.tr_("readonly"))
         for page in self.scans:
             page.retranslate()
+        for table in self.tables:
+            table.refresh()
         self.set_heading(self.nav.currentRow())
         self.language.setText("English" if arabic else "العربية")
 

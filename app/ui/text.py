@@ -27,10 +27,10 @@ TEXT: dict[str, tuple[str, str]] = {
     "sub": ('Endpoint & USB', 'حماية الجهاز و USB'),
     "head": ('Security Dashboard', 'لوحة الأمان'),
     "monitor": ('USB Monitor', 'مراقبة USB'),
-    "off": ('Not active yet', 'غير مفعّلة بعد'),
+    "off": ('Active while the app is open', 'تعمل والبرنامج مفتوح'),
     "engine": ('Engine 0.1 · No signature database', 'المحرك 0.1 · لا توجد قاعدة تواقيع'),
-    "about_scan": ('USB monitoring is not active yet.',
-                   'مراقبة USB غير مفعّلة بعد.'),
+    "about_scan": ('USB drives are scanned while the app is open.',
+                   'مراقبة USB تعمل والبرنامج مفتوح.'),
     "deep_btn": ('Run Deep Scan', 'تشغيل الفحص العميق'),
     "modules": ('Protection Modules', 'وحدات الحماية'),
     "usb_card": ('USB devices seen', 'أجهزة USB المسجلة'),
@@ -137,5 +137,129 @@ TEXT: dict[str, tuple[str, str]] = {
     "HIDDEN_SYSTEM_SCRIPT": (
         'Hidden system script',
         'سكربت مخفي بصفة نظام',
+    ),
+    "st_device_removed": (
+        'Device removed. Scan incomplete.',
+        'أُزيل الجهاز. لم يكتمل الفحص.',
+    ),
+    "device_removed": (
+        'Device removed',
+        'أُزيل الجهاز',
+    ),
+    "completed": (
+        'Completed',
+        'مكتمل',
+    ),
+    "cancelled": (
+        'Cancelled',
+        'ملغى',
+    ),
+    "failed": (
+        'Failed',
+        'فشل',
+    ),
+    "interrupted": (
+        'Interrupted',
+        'متوقف',
+    ),
+    "usb_note": (
+        'Connected removable drives. New drives are scanned while the app is open. This is not real-time protection.',
+        'الأقراص القابلة للإزالة. تُفحص عند توصيلها والبرنامج مفتوح. هذه ليست حماية لحظية.',
+    ),
+    "size": (
+        'Size',
+        'السعة',
+    ),
+    "date": (
+        'Date (UTC)',
+        'التاريخ (UTC)',
+    ),
+    "no_sigs": (
+        'No signature database is installed. Signed updates are not supported yet.',
+        'لا توجد قاعدة تواقيع. التحديثات الموقعة غير مدعومة بعد.',
+    ),
+    "version": (
+        'Version',
+        'الإصدار',
+    ),
+    "report_note": (
+        'Scan history. Export it as HTML or PDF.',
+        'سجل الفحص. يمكنك تصديره HTML أو PDF.',
+    ),
+    "type": (
+        'Type',
+        'النوع',
+    ),
+    "status": (
+        'Status',
+        'الحالة',
+    ),
+    "files_n": (
+        'Files',
+        'الملفات',
+    ),
+    "skipped": (
+        'Skipped',
+        'المتخطاة',
+    ),
+    "flagged": (
+        'Flagged',
+        'المشتبه بها',
+    ),
+    "export": (
+        'Export report',
+        'تصدير التقرير',
+    ),
+    "inspect_note": (
+        'Programs that start with Windows. Read-only. Being listed does not mean a program is harmful.',
+        'برامج تبدأ مع Windows. للقراءة فقط. ظهور البرنامج هنا لا يعني أنه ضار.',
+    ),
+    "location": (
+        'Location',
+        'الموقع',
+    ),
+    "name": (
+        'Name',
+        'الاسم',
+    ),
+    "command": (
+        'Command',
+        'الأمر',
+    ),
+    "rescan": (
+        'Refresh',
+        'تحديث',
+    ),
+    "settings_note": (
+        'Language is changed from the top bar.',
+        'تغيير اللغة من الشريط العلوي.',
+    ),
+    "value": (
+        'Value',
+        'القيمة',
+    ),
+    "auto_scan": (
+        'Scan USB drives automatically',
+        'فحص الفلاش تلقائيًا',
+    ),
+    "on": (
+        'On',
+        'مفعّل',
+    ),
+    "off_": (
+        'Off',
+        'متوقف',
+    ),
+    "toggle_usb": (
+        'Turn automatic USB scan on or off',
+        'تشغيل أو إيقاف فحص الفلاش التلقائي',
+    ),
+    "about_text": (
+        'Advanced Windows Security & USB Protection. Smart Protection. Complete Confidence.',
+        'أمان Windows وحماية USB. حماية ذكية. ثقة كاملة.',
+    ),
+    "developer": (
+        'Developer',
+        'المطور',
     ),
 }

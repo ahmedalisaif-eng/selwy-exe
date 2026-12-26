@@ -134,6 +134,8 @@ class Scan:
                 for root in self.roots:
                     self._walk(root, self.depth)
                 status = "cancelled" if self.stop.is_set() else "completed"
+                if not all(root.exists() for root in self.roots):
+                    status = "device_removed"
             finally:
                 self.writer.submit(lambda c: self._save(c, scan_id, status)).result()
             state.status = status
