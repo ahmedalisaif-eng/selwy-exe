@@ -67,7 +67,7 @@ def test_window_navigation_language_and_data(qtbot: Any, tmp_path: Path) -> None
     qtbot.addWidget(window)
     qtbot.waitUntil(lambda: window.data is not None or window.failed)
     assert not window.failed
-    assert window.labels["threats30_v"].text() == "0" and not window.scan.isEnabled()
+    assert window.labels["threats30_v"].text() == "0" and window.scan.isEnabled()
     for i in range(len(NAV)):
         window.nav.setCurrentRow(i)
         assert window.pages.currentIndex() == i

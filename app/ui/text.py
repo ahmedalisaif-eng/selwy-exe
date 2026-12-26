@@ -29,8 +29,8 @@ TEXT: dict[str, tuple[str, str]] = {
     "monitor": ('USB Monitor', 'مراقبة USB'),
     "off": ('Not active yet', 'غير مفعّلة بعد'),
     "engine": ('Engine 0.1 · No signature database', 'المحرك 0.1 · لا توجد قاعدة تواقيع'),
-    "about_scan": ('Scanning and USB monitoring are not built yet.',
-                   'الفحص ومراقبة USB لم يُبنيا بعد.'),
+    "about_scan": ('USB monitoring is not active yet.',
+                   'مراقبة USB غير مفعّلة بعد.'),
     "deep_btn": ('Run Deep Scan', 'تشغيل الفحص العميق'),
     "modules": ('Protection Modules', 'وحدات الحماية'),
     "usb_card": ('USB devices seen', 'أجهزة USB المسجلة'),
@@ -42,4 +42,100 @@ TEXT: dict[str, tuple[str, str]] = {
     "weekly_sub": ('Files scanned in the last 7 days', 'الملفات المفحوصة خلال آخر 7 أيام'),
     "events": ('Recent Security Events', 'أحدث الأحداث الأمنية'),
     "no_events": ('No events yet', 'لا توجد أحداث بعد'),
+    "cancel": (
+        'Cancel',
+        'إلغاء',
+    ),
+    "choose": (
+        'Choose folder and scan',
+        'اختر مجلدًا للفحص',
+    ),
+    "readonly": (
+        'Read-only scan. Nothing is deleted, moved or run.',
+        'فحص للقراءة فقط. لا يُحذف أو يُنقل أو يُشغَّل أي شيء.',
+    ),
+    "file": (
+        'File',
+        'الملف',
+    ),
+    "verdict": (
+        'Result',
+        'النتيجة',
+    ),
+    "why": (
+        'Reasons',
+        'الأسباب',
+    ),
+    "counts": (
+        'Files: {}  Skipped: {}  Flagged: {}',
+        'الملفات: {}  المتخطاة: {}  المشتبه بها: {}',
+    ),
+    "st_running": (
+        'Scanning…',
+        'جارٍ الفحص…',
+    ),
+    "st_completed": (
+        'Scan finished. Only shortcuts, scripts and autorun files are analyzed.',
+        'انتهى الفحص. يُحلَّل فقط الاختصارات والسكربتات وملفات التشغيل التلقائي.',
+    ),
+    "st_cancelled": (
+        'Scan cancelled. Results are incomplete.',
+        'أُلغي الفحص. النتائج غير مكتملة.',
+    ),
+    "st_failed": (
+        'Scan failed',
+        'فشل الفحص',
+    ),
+    "suspicious": (
+        'Suspicious',
+        'مشبوه',
+    ),
+    "likely_malicious": (
+        'Likely malicious',
+        'يُرجَّح أنه ضار',
+    ),
+    "test_file": (
+        'Antivirus test file',
+        'ملف اختبار',
+    ),
+    "EICAR": (
+        'Standard harmless test file',
+        'ملف اختبار قياسي غير ضار',
+    ),
+    "LNK_SCRIPT_HOST": (
+        'Shortcut starts a script program',
+        'الاختصار يشغّل مفسّر أوامر',
+    ),
+    "LNK_HIDDEN_OR_DOWNLOAD_ARGS": (
+        'Hidden window or download command',
+        'أمر بنافذة مخفية أو تنزيل',
+    ),
+    "LNK_RUNS_FILE_ON_SAME_USB": (
+        'Runs a file stored beside it',
+        'يشغّل ملفًا مجاورًا له',
+    ),
+    "LNK_MIMICS_HIDDEN_SIBLING": (
+        'Imitates a hidden item',
+        'ينتحل اسم عنصر مخفي',
+    ),
+    "LNK_ICON_MASQUERADE": (
+        'Uses a system icon as disguise',
+        'يتنكر بأيقونة من النظام',
+    ),
+    "AUTORUN_EXEC_ENTRY": (
+        'Autorun starts a program',
+        'ملف autorun يشغّل برنامجًا',
+    ),
+    "SCRIPT_SELF_COPY": (
+        'Script copies itself',
+        'سكربت ينسخ نفسه',
+    ),
+    "SCRIPT_OBFUSCATED": (
+        'Obfuscated script',
+        'سكربت مموَّه',
+    ),
+    "HIDDEN_SYSTEM_SCRIPT": (
+        'Hidden system script',
+        'سكربت مخفي بصفة نظام',
+    ),
 }

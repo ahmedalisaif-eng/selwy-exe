@@ -5,7 +5,7 @@ from concurrent.futures import Future
 from pathlib import Path
 
 from PySide6.QtCore import QSize, Qt, QTimer
-from PySide6.QtGui import QFontDatabase, QIcon, QPainter, QPixmap
+from PySide6.QtGui import QCloseEvent, QFontDatabase, QIcon, QPainter, QPixmap
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (
     QApplication,
@@ -26,6 +26,7 @@ from PySide6.QtWidgets import (
 
 from app.config import settings
 from app.database.writer import Writer
+from app.ui.scan_page import ScanPage
 from app.ui.text import NAV, TEXT
 
 ASSETS = Path(__file__).parent / "assets"
@@ -37,6 +38,10 @@ STYLE = """
 QWidget { background:#111315; color:#E6E8EC; font-size:14px; font-weight:400;
   font-family:'Commissioner','IBM Plex Sans Arabic','Segoe UI'; }
 #side, #side QLabel, #side QListWidget, #top, #top QLabel { background:#16181C; border:0; }
+QListWidget { outline:0; }
+QTableWidget, QHeaderView::section { background:#1C1F24; border:1px solid #2C313A; }
+QProgressBar { max-height:6px; border:0; background:#23272E; }
+QProgressBar::chunk { background:#4EDEA3; }
 QListWidget::item { padding:9px 10px; margin:1px 0; border-radius:6px; color:#9CA3AF; }
 QListWidget::item:selected { background:#23272E; color:#4EDEA3; }
 #card, #hero { background:#1C1F24; border:1px solid #2C313A; border-radius:12px; }
@@ -147,10 +152,37 @@ class Window(QMainWindow):
         self.notices = [QLabel(alignment=Qt.AlignmentFlag.AlignCenter) for _ in NAV[1:]]
         for notice in self.notices:
             self.pages.addWidget(notice)
+        self.scans = [
+            ScanPage(self.writer, deep, lambda: self.config.language, self.refresh)
+            for deep in (False, True)
+        ]
+        for index, page in enumerate(self.scans, start=1):
+            old = self.pages.widget(index)
+            assert old is not None  # noqa: S101
+            self.pages.removeWidget(old)
+            self.pages.insertWidget(index, page)
+            old.hide()
+        self.nav.currentRowChanged.connect(self.set_heading)
+        self.scan.clicked.connect(lambda: self.open_scan(0))
+        self.deep.clicked.connect(lambda: self.open_scan(1))
         self.nav.currentRowChanged.connect(self.pages.setCurrentIndex)
         self.nav.setCurrentRow(0)
         self.retranslate()
         self.refresh()
+
+    def set_heading(self, row: int) -> None:
+        self.labels["head"].setText(self.tr_(NAV[row] if row > 0 else "head"))
+
+    def open_scan(self, index: int) -> None:
+        self.nav.setCurrentRow(index + 1)
+        self.scans[index].begin()
+
+    def closeEvent(self, event: QCloseEvent) -> None:  # noqa: N802
+        for page in self.scans:
+            page.cancel()
+            if page.scan:
+                page.scan.thread.join()
+        super().closeEvent(event)
 
     def tr_(self, key: str) -> str:
         return TEXT[key][self.config.language == "ar"]
@@ -207,7 +239,6 @@ class Window(QMainWindow):
         self.scan, self.deep = QPushButton(), QPushButton()
         for button, icon in ((self.scan, "bolt"), (self.deep, "manage_search")):
             button.setIcon(QIcon(pixmap(icon, "#9CA3AF")))
-            button.setEnabled(False)
         hero = self._card(
             self._line(icon_label("verified_user", 44), self.status),
             self._text("tagline", "h2"), self._text("about_scan", "muted"),
@@ -298,7 +329,10 @@ class Window(QMainWindow):
         self.scan.setText(self.tr_("start"))
         self.deep.setText(self.tr_("deep_btn"))
         for button in (self.scan, self.deep):
-            button.setToolTip(self.tr_("soon"))
+            button.setToolTip(self.tr_("readonly"))
+        for page in self.scans:
+            page.retranslate()
+        self.set_heading(self.nav.currentRow())
         self.language.setText("English" if arabic else "العربية")
 
 

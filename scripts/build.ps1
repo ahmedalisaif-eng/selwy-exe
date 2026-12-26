@@ -8,7 +8,7 @@ Run $py -m ruff check app tests main.py
 Run $py -m mypy
 Run $py -m pytest
 Run $py spec\check_spec.py
-Run $py -m PyInstaller --noconfirm --onedir --windowed --name SelwyGuard --add-data "app\ui\assets;app\ui\assets" --add-data "app\database\migrations;app\database\migrations" main.py
+Run $py -m PyInstaller --noconfirm --onedir --windowed --name SelwyGuard --add-data "rules;rules" --add-data "app\ui\assets;app\ui\assets" --add-data "app\database\migrations;app\database\migrations" main.py
 $env:SELWY_GUARD_DATA = "$env:TEMP\sg-smoke"
 $p = Start-Process .\dist\SelwyGuard\SelwyGuard.exe -ArgumentList "--smoke" -Wait -PassThru
 if ($p.ExitCode) { throw "smoke test failed" }

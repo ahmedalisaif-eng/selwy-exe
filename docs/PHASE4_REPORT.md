@@ -31,3 +31,10 @@ Bundled Commissioner, IBM Plex Sans Arabic, Red Hat Display and Red Hat Mono (OF
 Sidebar, top bar (the language button is part of the design) and Dashboard rebuilt from the Stitch HTML structure.
 Not matched: notification bell and popover, custom window buttons, device rows, event table, chart day labels,
 sidebar status badge. Compared against the HTML source, not a rendered Stitch screenshot. Other screens unchanged.
+
+## Batch 3: read-only scanning
+Quick scan (Desktop, Downloads, user Startup folder, removable drives; depth 3) and deep scan (chosen folder).
+Analyzes .lnk, autorun.inf and scripts; detects the EICAR test file. No signature database, no quarantine,
+no file is changed. Linked and cloud-only items are skipped and counted. Shortcuts whose target exists only
+in the ID list are not resolved, so some script-host shortcuts can be missed. YARA and startup references are not
+implemented. Scan screens are not yet matched to the Stitch layouts. Tests: 14 passed on Linux; Windows unverified.
