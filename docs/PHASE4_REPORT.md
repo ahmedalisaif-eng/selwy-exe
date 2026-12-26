@@ -25,3 +25,9 @@ Unverified: everything in this batch, including the msvcrt lock, the workflow an
 
 ## Skills
 Arabic/English typography: applied (RTL layout, rendered Arabic checked on one screen). No installed architecture, security review, Python testing or release engineering skill was found. webapp-testing targets web apps.
+
+## Batch 2
+Bundled Commissioner, IBM Plex Sans Arabic, Red Hat Display and Red Hat Mono (OFL) and Material Symbols SVGs (Apache 2.0).
+Sidebar, top bar (the language button is part of the design) and Dashboard rebuilt from the Stitch HTML structure.
+Not matched: notification bell and popover, custom window buttons, device rows, event table, chart day labels,
+sidebar status badge. Compared against the HTML source, not a rendered Stitch screenshot. Other screens unchanged.
